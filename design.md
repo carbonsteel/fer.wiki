@@ -1,0 +1,3 @@
+# Design choices
+## blanklessness
+The language is void of any meaningful whitespace and stripping them completely from a file as no impact on the semantics of the program. Formatting in general is strongly based in personal preferences and the language should make complete abstraction of these things. When viewing or editing fer, the editor should format the code according to local preferences only.
