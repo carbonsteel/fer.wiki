@@ -5,7 +5,7 @@
     <realm> := <domain-of-the-realm>*
     <domain-of-the-realm> := <w> /domain/ <domain>
     <domain> := <id> <domain-definition>?
-    <domain-definition> := <w> /\{/ <variable-definition>* <sub-domain-definition>* <transform-definition>* <w> /\}/ # at least of of any <=> /\{\}/ can not match
+    <domain-definition> := <w> /\{/ <variable-definition>* <sub-domain-definition>* <transform-definition>* <w> /\}/ # at least one of any <=> /\{\}/ must not match
     <sub-domain-definition> := <w> /\|/ <domain>
     <variable-definition> := <w> /\./ <id> <value-expression>? <domain-expression>?
     <value-expression> := <w> /\=/ <expression>
