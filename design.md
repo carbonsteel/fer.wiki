@@ -2,18 +2,19 @@
 ## grammar
     <w> := /[ \n]*/
     <id> := <w> /[a-zA-Z]+/
+    <variable-prefix> := <w> /\./
     <realm> := <domain-of-the-realm>*
     <domain-of-the-realm> := <w> /domain/ <domain>
     <domain> := <id> <domain-definition>?
     <domain-definition> := <w> /\{/ <variable-definition>* <sub-domain-definition>* <transform-definition>* <w> /\}/ # at least one of any <=> /\{\}/ must not match
     <sub-domain-definition> := <w> /\|/ <domain>
-    <variable-definition> := <w> /\./ <id> <value-expression>? <domain-expression>?
+    <variable-definition> :=  <variable-prefix> <id> <value-expression>? <domain-expression>?
     <value-expression> := <w> /\=/ <expression>
     <domain-expression> := <w> /\:/ <expression>
     <transform-definition> := <w> /\>/ <variable-definition>* <w> /\$/ <expression>
     <expression> := <id> <expression-arguments>? <expression-lookup>?
     <expression-arguments> := <w> /\(/ <expression-argument>+ <w> /\)/
-    <expression-argument> := <w> /\./ <id> <w> /\~/ <expression>
+    <expression-argument> := <variable-prefix> <id> <w> /\~/ <expression>
     <expression-lookup> := <w> /\// <expression>
 
 
