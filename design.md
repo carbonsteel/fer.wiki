@@ -1,9 +1,10 @@
 # Design choices
 ## grammar
+    <realm> := <domain-of-the-realm>* # root of the file
+    
     <w> := /[ \n]*/
     <id> := <w> /[a-zA-Z]+/
     <variable-prefix> := <w> /\./
-    <realm> := <domain-of-the-realm>*
     <domain-of-the-realm> := <w> /domain/ <domain>
     <domain> := <id> <domain-definition>?
     <domain-definition> := <w> /\{/ <variable-definition>* <sub-domain-definition>* <transform-definition>* <w> /\}/ # at least one of any <=> /\{\}/ must not match
