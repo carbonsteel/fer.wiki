@@ -7,7 +7,7 @@
     <variable-prefix> := <w> /\./
     <domain-of-the-realm> := <w> /domain/ <domain>
     <domain> := <id> <domain-definition>?
-    <domain-definition> := <w> /\{/ <variable-definition>* <sub-domain-definition>* <transform-definition>* <w> /\}/ # at least one of any <=> /\{\}/ must not match
+    <domain-definition> := <w> /\{/ <variable-definition>* <sub-domain-definition>* <transform-definition>* <w> /\}/
     <sub-domain-definition> := <w> /\|/ <domain>
     <variable-definition> :=  <variable-prefix> <id> <value-expression>? <domain-expression>?
     <value-expression> := <w> /\=/ <expression>
