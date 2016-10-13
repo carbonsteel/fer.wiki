@@ -9,7 +9,7 @@
     <domain> := <id> <domain-definition>?
     <domain-definition> := <w> /\{/ <variable-definition>* <sub-domain-definition>* <transform-definition>* <w> /\}/
     <sub-domain-definition> := <w> /\|/ <domain>
-    <variable-definition> :=  <variable-prefix> <id> <value-expression>? <domain-expression>?
+    <variable-definition> :=  <variable-prefix> <id> (<value-expression> | <domain-expression>)
     <value-expression> := <w> /\=/ <expression>
     <domain-expression> := <w> /\:/ <expression>
     <transform-definition> := <w> /\>/ <variable-definition>* <w> /\$/ <expression>
